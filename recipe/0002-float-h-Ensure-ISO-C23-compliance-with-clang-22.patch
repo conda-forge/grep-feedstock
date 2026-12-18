@@ -1,0 +1,33 @@
+From b64ff32f406358e7a236f938c35695515cfaab0e Mon Sep 17 00:00:00 2001
+From: Bruno Haible <bruno@clisp.org>
+Date: Fri, 18 Dec 2026 22:36:33 +0100
+Subject: [PATCH] float-h: Ensure ISO C23 compliance with clang 22.
+
+clang 22's <float.h> provides FLT_SNAN and FLT_NORM_MAX, so configure
+decided it conforms to ISO C23 and did not generate gnulib's
+replacement, but it lacks {FLT,DBL,LDBL}_IS_IEC_60559 and
+test-float-h.c failed to compile.
+
+Backport of gnulib commit 0e7b8e00e0 (Bruno Haible, 2026-03-01), which
+adds the *_IS_IEC_60559 macros to the float.h check in m4/float_h.m4.
+Only the generated configure is patched: touching m4/float_h.m4 would
+make automake regenerate aclocal.m4.
+---
+ configure | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/configure b/configure
+index 8f2f59d..3aa1ae3 100755
+--- a/configure
++++ b/configure
+@@ -49983,6 +49983,7 @@ else case e in #(
+ /* end confdefs.h.  */
+ #include <float.h>
+             int x[] = { FLT_DECIMAL_DIG, DBL_DECIMAL_DIG, LDBL_DECIMAL_DIG };
++            int y[] = { FLT_IS_IEC_60559, DBL_IS_IEC_60559, LDBL_IS_IEC_60559 };
+             float maxf = FLT_NORM_MAX;
+             double maxd = DBL_NORM_MAX;
+             long double maxl = LDBL_NORM_MAX;
+-- 
+2.55.0
+
