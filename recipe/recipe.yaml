@@ -12,9 +12,12 @@ source:
   sha256: 2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9
   patches:
     - 0001-c32is-c32to-tests-Avoid-test-failures-on-macOS-15.4.patch
+    # clang 22's <float.h> passes gnulib's ISO C23 check but lacks *_IS_IEC_60559, so the
+    # float.h test fails to compile. Backport of gnulib 0e7b8e00e0; drop with grep > 3.12.
+    - 0002-float-h-Ensure-ISO-C23-compliance-with-clang-22.patch
 
 build:
-  number: 3
+  number: 4
   skip: win
 
 requirements:
